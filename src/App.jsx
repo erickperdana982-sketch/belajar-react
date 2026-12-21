@@ -1,5 +1,6 @@
 import "./App.css";
 import Kartu from "./Kartu";
+import Tombol from "./Tombol";
 
 function App() {
   const nama = "Erick";
@@ -7,9 +8,12 @@ function App() {
   return (
     <div>
       <h1>Halo, {nama}</h1>
-      <Kartu />
-      <Kartu />
-      <Kartu />
+      <Kartu nama="Budi" email="budi@gmail.com" kota="Medan"/>
+      <Kartu nama="Siti" email="siti@gmail.com" kota="Jakarta"/>
+      <Kartu nama="Andi" email="andi@gmail.com" kota="Bogor"/>
+
+      <Tombol teks="Simpan" />
+      <Tombol teks="Hapus" />
     </div>
   );
 }

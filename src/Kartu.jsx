@@ -1,10 +1,11 @@
-function kartu() {
+function Kartu(props) {
     return (
         <div className="kartu">
-            <h3>Nama Pengguna</h3>
-            <p>Email Pengguna</p>
+            <h3>{props.nama}</h3>
+            <p>{props.email}</p>
+            <p>{props.kota}</p>
         </div>
     );
 }
 
-export default kartu;
+export default Kartu;
