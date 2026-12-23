@@ -1,6 +1,8 @@
 import "./App.css";
 import Kartu from "./Kartu";
 import Tombol from "./Tombol";
+import Counter from "./Counter";
+
 
 function App() {
   const nama = "Erick";
@@ -14,6 +16,8 @@ function App() {
 
       <Tombol teks="Simpan" />
       <Tombol teks="Hapus" />
+      <Counter />
+      <Counter />
     </div>
   );
 }
