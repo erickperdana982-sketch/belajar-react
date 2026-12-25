@@ -2,6 +2,7 @@ import "./App.css";
 import Kartu from "./Kartu";
 import Tombol from "./Tombol";
 import Counter from "./Counter";
+import Todo from "./Todo";
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
       <Tombol teks="Hapus" />
       <Counter />
       <Counter />
+      <Todo />
     </div>
   );
 }
