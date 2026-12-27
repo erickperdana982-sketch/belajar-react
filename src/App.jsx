@@ -3,6 +3,7 @@ import Kartu from "./Kartu";
 import Tombol from "./Tombol";
 import Counter from "./Counter";
 import Todo from "./Todo";
+import Pengguna from "./Pengguna";
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
       <Tombol teks="Hapus" />
       <Counter />
       <Counter />
+      <Pengguna />
       <Todo />
     </div>
   );
