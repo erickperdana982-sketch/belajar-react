@@ -1,27 +1,56 @@
+import { useState } from "react";
 import "./App.css";
-import Kartu from "./Kartu";
-import Tombol from "./Tombol";
-import Counter from "./Counter";
-import Todo from "./Todo";
-import Pengguna from "./Pengguna";
-
+import Header from "./components/Header";
+import Kartu from "./components/Kartu";
+import Counter from "./components/Counter";
+import Pengguna from "./components/Pengguna";
+import Todo from "./components/Todo";
 
 function App() {
-  const nama = "Erick";
+  const [halaman, setHalaman] = useState("Beranda");
+
+  const daftarKartu = [
+    { id: 1, nama: "Budi", email: "budi@gmail.com", kota: "Medan" },
+    { id: 2, nama: "Siti", email: "siti@gmail.com", kota: "Jakarta" },
+    { id: 3, nama: "Andi", email: "andi@gmail.com", kota: "Bogor" },
+  ];
 
   return (
     <div>
-      <h1>Halo, {nama}</h1>
-      <Kartu nama="Budi" email="budi@gmail.com" kota="Medan"/>
-      <Kartu nama="Siti" email="siti@gmail.com" kota="Jakarta"/>
-      <Kartu nama="Andi" email="andi@gmail.com" kota="Bogor"/>
+      <Header
+        judul="Belajar React"
+        menu={["Beranda", "Pengguna", "Tugas", "Counter", "Tentang"]}
+        aktif={halaman}
+        onPilih={setHalaman}
+      />
 
-      <Tombol teks="Simpan" />
-      <Tombol teks="Hapus" />
-      <Counter />
-      <Counter />
-      <Pengguna />
-      <Todo />
+      <main className="isi">
+        {halaman === "Beranda" && (
+          <div>
+            <h2>Halo, Erick</h2>
+            {daftarKartu.map((k) => (
+              <Kartu
+                key={k.id}
+                nama={k.nama}
+                email={k.email}
+                kota={k.kota}
+              />
+            ))}
+          </div>
+        )}
+
+        {halaman === "Pengguna" && <Pengguna />}
+        {halaman === "Tugas" && <Todo />}
+        {halaman === "Counter" && <Counter />}
+
+        {halaman === "Tentang" && (
+          <div>
+            <h2>Tentang Saya</h2>
+            <p>Saya Erick Perdana, mahasiswa IT semester 5 di UMSU.</p>
+            <p>Saya sedang belajar menjadi fullstack developer.</p>
+          </div>
+        )}
+      </main>
     </div>
   );
 }
